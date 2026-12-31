@@ -2,7 +2,7 @@
 
 > **Loom walkthrough:** _link coming soon_ · **Status:** built and tested
 
-**AWS Lab 5 of the Lakeview Health cloud engineering series.**
+**Lab 5 of 6 in my AWS Cloud Engineering Projects.**
 
 Lakeview Health keeps records in spreadsheets on shared computers. It needs a network of its own, a server it can manage safely, and a real database. This lab builds a VPC with public and private subnets, manages a Linux server over SSH, and runs MySQL on EC2.
 
@@ -111,7 +111,7 @@ See [LAB-GUIDE.md](LAB-GUIDE.md). Built on [aws-landing-zone](https://github.com
 
 ---
 
-## Lakeview Health cloud engineering series
+## AWS Cloud Engineering Projects
 
 | # | Project | Focus |
 | --- | --- | --- |
