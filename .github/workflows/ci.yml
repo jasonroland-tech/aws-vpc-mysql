@@ -1,0 +1,24 @@
+name: ci
+# Runs the SQL files against a real MySQL server and checks the row counts.
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Start a throwaway MySQL server
+        run: |
+          docker run -d --name db -e MYSQL_ALLOW_EMPTY_PASSWORD=yes mysql:8.4
+          for i in $(seq 60); do docker exec db mysql -h127.0.0.1 -e "SELECT 1" >/dev/null 2>&1 && exit 0; sleep 1; done
+          docker logs db; exit 1
+      - name: Build the tables and add the data
+        run: cat sql/01-schema.sql sql/02-data.sql sql/03-check.sql | docker exec -i db mysql -h127.0.0.1 --table
+      - name: Check the row counts
+        run: |
+          counts=$(docker exec db mysql -h127.0.0.1 -N -B one_percent -e "SELECT COUNT(*) FROM coffee_table; SELECT COUNT(*) FROM customer_name; SELECT COUNT(*) FROM customer_order;" | xargs)
+          echo "Rows: $counts"
+          test "$counts" = "6 5 4"

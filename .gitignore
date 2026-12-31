@@ -1,0 +1,6 @@
+.DS_Store
+.env
+*.pem
+*.csv
+kubeconfig
+__pycache__/
