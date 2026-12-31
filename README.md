@@ -102,7 +102,7 @@ Redacted: account ID, resource IDs, IPs and host names. The script in 07 ran on 
 
 ## Engineering standards
 
-- **Every push:** the SQL files run against a real MySQL server and the row counts are checked, and a Trivy scan for misconfigurations and committed secrets.
+- **Every push:** the SQL files run against a real MySQL server and the row counts are checked, and a Trivy scan for misconfigurations and committed secrets, published to the repo's Security tab.
 - **Changes go through pull requests** with a template (what and why, testing, risk and rollback, security impact) and a CODEOWNERS file.
 
 ## Run it
